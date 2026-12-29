@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  :root {
+    --kostera-bg: #F4F8F3;
+    --kostera-surface: #FFFFFF;
+    --kostera-surface-elevated: #F4F8F3;
+    --kostera-primary: #075B38;
+    --kostera-primary-container: #0B7247;
+    --kostera-primary-hover: #0B7247;
+    --kostera-secondary: #486550;
+    --kostera-text-main: #181D19;
+    --kostera-text-secondary: #404941;
+    --kostera-border: #C7D2C5;
+    --kostera-success: #5BCB8B;
+    --kostera-warning: #E9B45C;
+    --kostera-error: #F07878;
+    --kostera-white: #FFFFFF;
+    --kostera-text-on-primary: #FFFFFF;
+    --kostera-gray-50: #F4F8F3;
+    --kostera-gray-100: #E3F0E6;
+    --kostera-gray-200: #C7D2C5;
+    --kostera-gray-300: #A8B6A6;
+    --kostera-gray-400: #8C9A8C;
+    --kostera-gray-500: #404941;
+    --kostera-gray-600: #404941;
+    --kostera-gray-900: #181D19;
+    --kostera-red-100: #FEE2E2;
+    --kostera-yellow-100: #FEF9C3;
+    --kostera-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --kostera-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --kostera-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --kostera-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    --kostera-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-theme="dark"] {
+    --kostera-bg: #101A14;
+    --kostera-surface: #18251D;
+    --kostera-surface-elevated: #213229;
+    --kostera-primary: #43B978;
+    --kostera-primary-container: #43B978;
+    --kostera-primary-hover: #5BCB8B;
+    --kostera-secondary: #A5C3AE;
+    --kostera-text-main: #F0F5F1;
+    --kostera-text-secondary: #B4C4B8;
+    --kostera-border: #34483B;
+    --kostera-success: #5BCB8B;
+    --kostera-warning: #E9B45C;
+    --kostera-error: #F07878;
+    --kostera-white: #101A14;
+    --kostera-text-on-primary: #101A14;
+    --kostera-gray-50: #101A14;
+    --kostera-gray-100: #18251D;
+    --kostera-gray-200: #34483B;
+    --kostera-gray-300: #5F735B;
+    --kostera-gray-400: #7A927F;
+    --kostera-gray-500: #A5C3AE;
+    --kostera-gray-600: #B4C4B8;
+    --kostera-gray-900: #F0F5F1;
+    --kostera-red-100: #2C2424;
+    --kostera-yellow-100: #2E2C22;
+    --kostera-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+    --kostera-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+    --kostera-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+    --kostera-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4);
+  }
+  html {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  body {
+    background-color: var(--kostera-bg);
+    color: var(--kostera-text-main);
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background-color: var(--kostera-primary);
+    color: var(--kostera-text-on-primary);
+    @apply font-medium rounded px-6 py-3 transition-colors duration-200;
+  }
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+  .btn-secondary {
+    background-color: var(--kostera-primary-container);
+    color: var(--kostera-text-on-primary);
+    @apply font-medium rounded px-6 py-3 transition-colors duration-200;
+  }
+  .btn-secondary:hover {
+    opacity: 0.9;
+  }
+  .btn-outline {
+    border: 2px solid var(--kostera-border);
+    color: var(--kostera-primary);
+    background-color: transparent;
+    @apply font-medium rounded px-6 py-3 transition-colors duration-200;
+  }
+  .btn-outline:hover {
+    background-color: var(--kostera-primary);
+    color: var(--kostera-text-on-primary);
+  }
+  .input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--kostera-border);
+    color: var(--kostera-text-main);
+    background-color: var(--kostera-surface);
+    @apply focus:border-[var(--kostera-primary)] focus:outline-none transition-colors duration-200;
+  }
+  .card {
+    background-color: var(--kostera-surface);
+    border-radius: 0.75rem;
+    border: 1px solid var(--kostera-border);
+    padding: 1.5rem;
+    box-shadow: var(--kostera-shadow-sm);
+    transition: var(--kostera-transition);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
